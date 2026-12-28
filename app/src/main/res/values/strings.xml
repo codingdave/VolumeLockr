@@ -47,4 +47,10 @@
     <string name="version">Version</string>
 
     <string name="aboutLibraries_description_text">VolumeLockr</string>
+
+    <string name="schedule_header">Schedule</string>
+    <string name="schedule_enabled">Lock only at certain times</string>
+    <string name="schedule_enabled_summary">Outside this period, volumes can be changed freely</string>
+    <string name="schedule_start">Start</string>
+    <string name="schedule_end">End</string>
 </resources>

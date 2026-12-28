@@ -43,4 +43,9 @@
 
     <string name="aboutLibraries_description_text">VolumeLockr</string>
 
+    <string name="schedule_header">Pianificazione</string>
+    <string name="schedule_enabled">Blocca solo in determinati orari</string>
+    <string name="schedule_enabled_summary">Al di fuori di questo periodo, i volumi possono essere modificati liberamente</string>
+    <string name="schedule_start">Inizio</string>
+    <string name="schedule_end">Fine</string>
 </resources>

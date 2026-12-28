@@ -22,6 +22,7 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.WorkerThread
 import androidx.preference.PreferenceManager
 import com.klee.volumelockr.R
+import com.klee.volumelockr.schedule.LockSchedule
 import com.klee.volumelockr.ui.MainActivity
 import com.klee.volumelockr.ui.SettingsFragment.Companion.ALLOW_LOWER_PREFERENCE
 import com.klee.volumelockr.ui.SettingsFragment.Companion.DISABLE_NOTIFICATION_TAP_PREFERENCE
@@ -79,7 +80,12 @@ class VolumeService : Service() {
     private var mLockingThread: HandlerThread? = null
     private var mLockingHandler: Handler? = null
     private var mIsForegroundStartPending = false
+
+    @Volatile
     private var mAllowLower = false
+
+    @Volatile
+    private var mSchedule = LockSchedule()
     private var mAllowLowerListener: (() -> Unit)? = null
 
     override fun onCreate() {
@@ -89,6 +95,7 @@ class VolumeService : Service() {
         mVolumeProvider = VolumeProvider(this)
         mLockStore = VolumeLockStore(this)
         mVolumeLock = mLockStore.load()
+        loadSettings()
 
         registerObservers()
 
@@ -108,8 +115,7 @@ class VolumeService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
-        mAllowLower = sharedPreferences.getBoolean(ALLOW_LOWER_PREFERENCE, false)
+        loadSettings()
 
         mMode = Settings.Global.getInt(contentResolver, MODE_RINGER_SETTING)
 
@@ -118,6 +124,12 @@ class VolumeService : Service() {
         }
 
         return START_STICKY
+    }
+
+    private fun loadSettings() {
+        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
+        mAllowLower = sharedPreferences.getBoolean(ALLOW_LOWER_PREFERENCE, false)
+        mSchedule = LockSchedule.load(sharedPreferences)
     }
 
     private fun shouldRefreshNotification(): Boolean {
@@ -210,6 +222,10 @@ class VolumeService : Service() {
     @WorkerThread
     @Synchronized
     private fun checkVolumes() {
+        if (!mSchedule.isActive()) {
+            return
+        }
+
         for ((stream, volume) in mVolumeLock) {
             if (isRingerAffectedStream(stream) && mMode != AudioManager.RINGER_MODE_NORMAL) {
                 continue

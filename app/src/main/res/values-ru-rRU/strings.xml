@@ -42,4 +42,9 @@
 
     <string name="aboutLibraries_description_text">VolumeLockr</string>
 
+    <string name="schedule_header">Расписание</string>
+    <string name="schedule_enabled">Блокировать только в определённое время</string>
+    <string name="schedule_enabled_summary">Вне этого периода громкость можно свободно менять</string>
+    <string name="schedule_start">Начало</string>
+    <string name="schedule_end">Конец</string>
 </resources>

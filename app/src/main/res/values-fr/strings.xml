@@ -43,4 +43,9 @@
     <string name="no_browser_error">Aucune application ne peut ouvrir ce lien</string>
     <string name="version">Version</string>
 
+    <string name="schedule_header">Programmation</string>
+    <string name="schedule_enabled">Verrouiller seulement à certaines heures</string>
+    <string name="schedule_enabled_summary">En dehors de cette période, les volumes sont librement modifiables</string>
+    <string name="schedule_start">Début</string>
+    <string name="schedule_end">Fin</string>
 </resources>

@@ -10,6 +10,26 @@
 
   </PreferenceCategory>
 
+  <PreferenceCategory app:title="@string/schedule_header">
+
+    <SwitchPreferenceCompat
+        app:key="schedule_enabled"
+        app:title="@string/schedule_enabled"
+        app:summary="@string/schedule_enabled_summary"
+        app:defaultValue="false" />
+
+    <Preference
+        app:key="schedule_start"
+        app:title="@string/schedule_start"
+        app:dependency="schedule_enabled" />
+
+    <Preference
+        app:key="schedule_end"
+        app:title="@string/schedule_end"
+        app:dependency="schedule_enabled" />
+
+  </PreferenceCategory>
+
   <PreferenceCategory app:title="@string/sound_feedback_header">
 
     <SwitchPreferenceCompat

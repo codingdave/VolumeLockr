@@ -43,4 +43,9 @@
 
     <string name="aboutLibraries_description_text">VolumeLockr</string>
 
+    <string name="schedule_header">Zeitplan</string>
+    <string name="schedule_enabled">Nur zu bestimmten Zeiten sperren</string>
+    <string name="schedule_enabled_summary">Außerhalb dieses Zeitraums ist die Lautstärke frei einstellbar</string>
+    <string name="schedule_start">Beginn</string>
+    <string name="schedule_end">Ende</string>
 </resources>
