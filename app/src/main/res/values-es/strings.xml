@@ -68,8 +68,5 @@
     <string name="status_refused">El sistema ignora los cambios de volumen</string>
     <string name="status_exit">Última detención: %1$s (%2$s)</string>
     <string name="battery_allow">Permitir en segundo plano</string>
-    <string name="guard_enable">Activar funcionamiento continuo</string>
-    <string name="guard_label">Funcionamiento continuo de VolumeLockr</string>
-    <string name="guard_description">Mantiene los límites de volumen cuando el teléfono detiene aplicaciones en segundo plano. VolumeLockr no lee la pantalla ni lo que escribes.</string>
     <string name="schedule_active">Activo ahora</string>
 </resources>

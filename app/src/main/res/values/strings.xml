@@ -75,8 +75,5 @@
     <string name="status_refused">The system ignores the volume changes</string>
     <string name="status_exit">Last stopped: %1$s (%2$s)</string>
     <string name="battery_allow">Allow in background</string>
-    <string name="guard_enable">Turn on continuous operation</string>
-    <string name="guard_label">VolumeLockr continuous operation</string>
-    <string name="guard_description">Keeps the volume limits active when the phone stops background apps. VolumeLockr does not read the screen or your input.</string>
     <string name="schedule_active">Active now</string>
 </resources>

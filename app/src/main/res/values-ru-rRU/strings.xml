@@ -67,8 +67,5 @@
     <string name="status_refused">Система игнорирует изменения громкости</string>
     <string name="status_exit">Последняя остановка: %1$s (%2$s)</string>
     <string name="battery_allow">Разрешить работу в фоне</string>
-    <string name="guard_enable">Включить постоянную работу</string>
-    <string name="guard_label">Постоянная работа VolumeLockr</string>
-    <string name="guard_description">Сохраняет ограничения громкости, когда телефон останавливает фоновые приложения. VolumeLockr не читает экран и ввод.</string>
     <string name="schedule_active">Активно сейчас</string>
 </resources>

@@ -68,8 +68,5 @@
     <string name="status_refused">Das System ignoriert die Lautstärkeänderungen</string>
     <string name="status_exit">Zuletzt beendet: %1$s (%2$s)</string>
     <string name="battery_allow">Im Hintergrund erlauben</string>
-    <string name="guard_enable">Dauerbetrieb einschalten</string>
-    <string name="guard_label">VolumeLockr-Dauerbetrieb</string>
-    <string name="guard_description">Hält die Lautstärkebegrenzung aktiv, wenn das Telefon Hintergrund-Apps beendet. VolumeLockr liest weder den Bildschirm noch Eingaben mit.</string>
     <string name="schedule_active">Jetzt aktiv</string>
 </resources>

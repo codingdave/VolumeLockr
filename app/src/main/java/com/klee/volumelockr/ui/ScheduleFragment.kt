@@ -23,7 +23,6 @@ import com.klee.volumelockr.databinding.FragmentScheduleBinding
 import com.klee.volumelockr.schedule.ScheduleStore
 import com.klee.volumelockr.schedule.VolumeSchedule
 import com.klee.volumelockr.service.ServiceStatus
-import com.klee.volumelockr.service.VolumeGuardService
 import com.klee.volumelockr.service.VolumeProvider
 import com.klee.volumelockr.service.VolumeService
 
@@ -73,9 +72,6 @@ class ScheduleFragment : Fragment() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 requestBatteryExemption()
             }
-        }
-        binding.enableGuard.setOnClickListener {
-            open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
     }
 
@@ -174,7 +170,6 @@ class ScheduleFragment : Fragment() {
         val binding = _binding ?: return
         binding.serviceStatus.text = ServiceStatus.describe(context)
         binding.allowBackground.isVisible = ServiceStatus.isBatteryOptimized(context)
-        binding.enableGuard.isVisible = !VolumeGuardService.isEnabled(context)
     }
 
     private fun refresh() {

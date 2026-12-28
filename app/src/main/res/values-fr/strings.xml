@@ -68,8 +68,5 @@
     <string name="status_refused">Le système ignore les changements de volume</string>
     <string name="status_exit">Dernier arrêt : %1$s (%2$s)</string>
     <string name="battery_allow">Autoriser en arrière-plan</string>
-    <string name="guard_enable">Activer le fonctionnement continu</string>
-    <string name="guard_label">Fonctionnement continu de VolumeLockr</string>
-    <string name="guard_description">Maintient les limites de volume lorsque le téléphone arrête les applications en arrière-plan. VolumeLockr ne lit ni l’écran ni vos saisies.</string>
     <string name="schedule_active">Actif maintenant</string>
 </resources>
