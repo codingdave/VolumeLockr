@@ -88,10 +88,12 @@ class SettingsFragment : PreferenceFragmentCompat() {
             if (value == true) {
                 passwordChange.isEnabled = false
                 setScheduleEditable(false)
+                true
             } else {
+                // Stay protected until checkPassword() has accepted the password
                 askForPassword()
+                false
             }
-            true
         }
         passwordProtected.isEnabled = isPasswordSet()
 
