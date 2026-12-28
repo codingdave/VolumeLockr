@@ -6,7 +6,7 @@ on:
     branches: [ "feature/scheduled-limit" ]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -24,3 +24,12 @@ jobs:
       with:
         name: VolumeLockr-debug
         path: app/build/outputs/apk/debug/*.apk
+    - name: Publish release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        cp app/build/outputs/apk/debug/*.apk VolumeLockr-Zeitplan.apk
+        gh release create "zeitplan-${{ github.run_number }}" VolumeLockr-Zeitplan.apk \
+          --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+          --title "VolumeLockr mit Zeitplan (Build ${{ github.run_number }})" \
+          --notes "Unofficial debug build of the VolumeLockr fork with a daily lock schedule."
