@@ -22,9 +22,15 @@ import com.klee.volumelockr.service.VolumeProvider
 class ScheduleEditor(
     private val mContext: Context,
     private val mSchedule: VolumeSchedule,
+    private val findConflict: (VolumeSchedule) -> VolumeSchedule?,
     private val onSave: (VolumeSchedule) -> Unit,
     private val onDelete: (() -> Unit)?
 ) {
+
+    companion object {
+        /** A new limit starts at this fraction of the range, whatever the current volume is. */
+        private const val DEFAULT_LIMIT_DIVISOR = 3
+    }
 
     private val mInflater = LayoutInflater.from(mContext)
     private val mBinding = DialogScheduleBinding.inflate(mInflater)
@@ -103,12 +109,16 @@ class ScheduleEditor(
 
         row.streamSlider.valueFrom = volume.min.toFloat()
         row.streamSlider.valueTo = volume.max.toFloat()
-        row.streamSlider.value = (limit ?: volume.value).coerceIn(volume.min, volume.max).toFloat()
-        row.streamSlider.isEnabled = isLimited
+        row.streamSlider.value = (limit ?: (volume.max / DEFAULT_LIMIT_DIVISOR))
+            .coerceIn(volume.min, volume.max)
+            .toFloat()
+        setLimitEnabled(row, isLimited)
+        row.streamDecrease.setOnClickListener { stepLimit(row, -1) }
+        row.streamIncrease.setOnClickListener { stepLimit(row, 1) }
         row.streamCheck.text = volume.name
         row.streamCheck.isChecked = isLimited
         row.streamCheck.setOnCheckedChangeListener { _, isChecked ->
-            row.streamSlider.isEnabled = isChecked
+            setLimitEnabled(row, isChecked)
         }
 
         val showValue = { value: Float ->
@@ -121,6 +131,17 @@ class ScheduleEditor(
         mStreamRows[volume.stream] = row
     }
 
+    private fun setLimitEnabled(row: ScheduleStreamRowBinding, isEnabled: Boolean) {
+        row.streamSlider.isEnabled = isEnabled
+        row.streamDecrease.isEnabled = isEnabled
+        row.streamIncrease.isEnabled = isEnabled
+    }
+
+    private fun stepLimit(row: ScheduleStreamRowBinding, step: Int) {
+        val slider = row.streamSlider
+        slider.value = (slider.value + step).coerceIn(slider.valueFrom, slider.valueTo)
+    }
+
     private fun submit(dialog: AlertDialog) {
         val days = mDayChips.filterValues { it.isChecked }.keys.toSet()
         val limits = mStreamRows.filterValues { it.streamCheck.isChecked }
@@ -131,15 +152,20 @@ class ScheduleEditor(
             return
         }
 
-        onSave(
-            mSchedule.copy(
-                name = mBinding.scheduleNameInput.text.toString().trim(),
-                startMinute = mStartMinute,
-                endMinute = mEndMinute,
-                days = days,
-                maxVolumes = limits
-            )
+        val schedule = mSchedule.copy(
+            name = mBinding.scheduleNameInput.text.toString().trim(),
+            startMinute = mStartMinute,
+            endMinute = mEndMinute,
+            days = days,
+            maxVolumes = limits
         )
+        val conflict = findConflict(schedule)
+        if (conflict != null) {
+            ScheduleFormatter.showConflict(mContext, conflict)
+            return
+        }
+
+        onSave(schedule)
         dialog.dismiss()
     }
 }

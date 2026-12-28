@@ -58,4 +58,18 @@
     <string name="schedule_empty">لا توجد جداول بعد. اضغط على + لتحديد مستوى الصوت في أوقات معينة. خفض الصوت مسموح دائمًا.</string>
     <string name="schedule_protected">الجداول محمية بكلمة مرور. عطّل الحماية في الخيارات لتغييرها.</string>
     <string name="schedule_incomplete">اختر يومًا واحدًا ومستوى صوت واحدًا على الأقل</string>
+
+    <string name="schedule_overlap">يتداخل مع \"%1$s\". غيّر الوقت أو الأيام.</string>
+    <string name="schedule_decrease">خفض الحد الأقصى</string>
+    <string name="schedule_increase">رفع الحد الأقصى</string>
+    <string name="status_running">الخدمة تعمل منذ %1$s</string>
+    <string name="status_stopped">الخدمة لا تعمل</string>
+    <string name="status_correction">آخر تصحيح: %1$s</string>
+    <string name="status_refused">يتجاهل النظام تغييرات مستوى الصوت</string>
+    <string name="status_exit">آخر توقف: %1$s (%2$s)</string>
+    <string name="battery_allow">السماح بالعمل في الخلفية</string>
+    <string name="guard_enable">تفعيل التشغيل المستمر</string>
+    <string name="guard_label">التشغيل المستمر لـ VolumeLockr</string>
+    <string name="guard_description">يُبقي حدود مستوى الصوت مفعّلة عندما يوقف الهاتف تطبيقات الخلفية. لا يقرأ VolumeLockr الشاشة ولا ما تكتبه.</string>
+    <string name="schedule_active">نشط الآن</string>
 </resources>

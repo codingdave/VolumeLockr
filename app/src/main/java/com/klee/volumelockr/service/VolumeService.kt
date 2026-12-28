@@ -97,6 +97,7 @@ class VolumeService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        ServiceStatus.runningSince = System.currentTimeMillis()
 
         mAudioManager = getSystemService(AUDIO_SERVICE) as AudioManager
         mVolumeProvider = VolumeProvider(this)
@@ -250,6 +251,8 @@ class VolumeService : Service() {
             if (current != volume) {
                 try {
                     mAudioManager.setStreamVolume(stream, volume, 0)
+                    ServiceStatus.lastCorrection = System.currentTimeMillis()
+                    ServiceStatus.isRefused = mAudioManager.getStreamVolume(stream) > volume
                     invokeVolumeListenerCallback()
                 } catch (_: SecurityException) {
                 }
@@ -411,6 +414,7 @@ class VolumeService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        ServiceStatus.runningSince = 0L
         unregisterObservers()
         stopLocking()
     }

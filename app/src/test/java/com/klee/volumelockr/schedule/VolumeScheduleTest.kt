@@ -53,6 +53,25 @@ class VolumeScheduleTest {
     }
 
     @Test
+    fun overlaps_detectsCommonMinutes() {
+        assertTrue(schedule(at(19), at(21)).overlaps(schedule(at(20), at(22))))
+        assertTrue(schedule(at(19), at(7)).overlaps(schedule(at(20), at(21))))
+        assertTrue(schedule(at(20), at(21)).overlaps(schedule(at(19), at(7))))
+        assertFalse(schedule(at(19), at(21)).overlaps(schedule(at(21), at(7))))
+        assertFalse(schedule(at(19), at(7)).overlaps(schedule(at(7), at(19))))
+        assertTrue(schedule(at(8), at(8)).overlaps(schedule(at(12), at(13))))
+    }
+
+    @Test
+    fun overlaps_respectsDaysAndEndOfWeek() {
+        val saturdayNight = schedule(at(22), at(7), days = setOf(Calendar.SATURDAY))
+        assertTrue(saturdayNight.overlaps(schedule(at(6), at(8), days = setOf(Calendar.SUNDAY))))
+        assertTrue(schedule(at(6), at(8), days = setOf(Calendar.SUNDAY)).overlaps(saturdayNight))
+        assertFalse(saturdayNight.overlaps(schedule(at(6), at(8), days = setOf(Calendar.SATURDAY))))
+        assertFalse(saturdayNight.overlaps(schedule(at(22), at(7), days = setOf(Calendar.FRIDAY))))
+    }
+
+    @Test
     fun overlappingSchedules_useStrictestLimit() {
         val schedules = listOf(schedule(at(19), at(7), max = 8), schedule(at(21), at(7), max = 3))
         assertEquals(mapOf(media to 8), schedules.activeLimits(mondayAt(20)))

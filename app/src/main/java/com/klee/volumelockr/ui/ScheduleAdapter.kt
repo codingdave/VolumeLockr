@@ -3,10 +3,14 @@ package com.klee.volumelockr.ui
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.annotation.MainThread
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import com.klee.volumelockr.R
 import com.klee.volumelockr.databinding.ScheduleCardBinding
 import com.klee.volumelockr.schedule.VolumeSchedule
+import java.util.Calendar
+import com.google.android.material.R as MaterialR
 
 class ScheduleAdapter(
     private val mVolumes: List<Volume>,
@@ -32,11 +36,7 @@ class ScheduleAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val schedule = mSchedules[position]
         val context = holder.binding.root.context
-        val period = context.getString(
-            R.string.schedule_period,
-            ScheduleFormatter.formatTime(context, schedule.startMinute),
-            ScheduleFormatter.formatTime(context, schedule.endMinute)
-        )
+        val period = ScheduleFormatter.formatPeriod(context, schedule)
 
         holder.binding.scheduleName.text = schedule.name.ifBlank { period }
         holder.binding.schedulePeriod.text = context.getString(
@@ -50,6 +50,8 @@ class ScheduleAdapter(
                 context.getString(R.string.schedule_limit, it.name, schedule.maxVolumes[it.stream], it.max)
             }
 
+        highlight(holder, schedule.isActive(Calendar.getInstance()))
+
         holder.binding.scheduleSwitch.setOnCheckedChangeListener(null)
         holder.binding.scheduleSwitch.isChecked = schedule.isEnabled
         holder.binding.scheduleSwitch.isEnabled = mIsEditable
@@ -58,6 +60,23 @@ class ScheduleAdapter(
         }
         holder.binding.scheduleCard.isEnabled = mIsEditable
         holder.binding.scheduleCard.setOnClickListener { onClick(schedule) }
+    }
+
+    private fun highlight(holder: ViewHolder, isActive: Boolean) {
+        val card = holder.binding.scheduleCard
+        val background = if (isActive) {
+            MaterialR.attr.colorPrimaryContainer
+        } else {
+            MaterialR.attr.colorSurfaceContainerHighest
+        }
+        card.setCardBackgroundColor(MaterialColors.getColor(card, background))
+        card.strokeColor = MaterialColors.getColor(card, android.R.attr.colorPrimary)
+        card.strokeWidth = if (isActive) {
+            card.resources.getDimensionPixelSize(R.dimen.active_schedule_stroke)
+        } else {
+            0
+        }
+        holder.binding.scheduleActive.isVisible = isActive
     }
 
     override fun getItemCount(): Int = mSchedules.size

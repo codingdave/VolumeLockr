@@ -57,4 +57,18 @@
     <string name="schedule_empty">Расписаний пока нет. Нажмите +, чтобы ограничить громкость в определённое время. Уменьшать её можно всегда.</string>
     <string name="schedule_protected">Расписания защищены паролем. Отключите защиту в настройках, чтобы изменить их.</string>
     <string name="schedule_incomplete">Выберите хотя бы один день и одну громкость</string>
+
+    <string name="schedule_overlap">Пересекается с «%1$s». Измените время или дни.</string>
+    <string name="schedule_decrease">Уменьшить максимум</string>
+    <string name="schedule_increase">Увеличить максимум</string>
+    <string name="status_running">Служба работает с %1$s</string>
+    <string name="status_stopped">Служба не работает</string>
+    <string name="status_correction">Последняя коррекция: %1$s</string>
+    <string name="status_refused">Система игнорирует изменения громкости</string>
+    <string name="status_exit">Последняя остановка: %1$s (%2$s)</string>
+    <string name="battery_allow">Разрешить работу в фоне</string>
+    <string name="guard_enable">Включить постоянную работу</string>
+    <string name="guard_label">Постоянная работа VolumeLockr</string>
+    <string name="guard_description">Сохраняет ограничения громкости, когда телефон останавливает фоновые приложения. VolumeLockr не читает экран и ввод.</string>
+    <string name="schedule_active">Активно сейчас</string>
 </resources>

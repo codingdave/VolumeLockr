@@ -65,4 +65,18 @@
     <string name="schedule_incomplete">Select at least one day and one volume</string>
     <string name="schedule_period" translatable="false">%1$s – %2$s</string>
     <string name="schedule_period_days" translatable="false">%1$s · %2$s</string>
+
+    <string name="schedule_overlap">Overlaps with “%1$s”. Change the time or the days.</string>
+    <string name="schedule_decrease">Decrease maximum</string>
+    <string name="schedule_increase">Increase maximum</string>
+    <string name="status_running">Service running since %1$s</string>
+    <string name="status_stopped">Service is not running</string>
+    <string name="status_correction">Last correction: %1$s</string>
+    <string name="status_refused">The system ignores the volume changes</string>
+    <string name="status_exit">Last stopped: %1$s (%2$s)</string>
+    <string name="battery_allow">Allow in background</string>
+    <string name="guard_enable">Turn on continuous operation</string>
+    <string name="guard_label">VolumeLockr continuous operation</string>
+    <string name="guard_description">Keeps the volume limits active when the phone stops background apps. VolumeLockr does not read the screen or your input.</string>
+    <string name="schedule_active">Active now</string>
 </resources>

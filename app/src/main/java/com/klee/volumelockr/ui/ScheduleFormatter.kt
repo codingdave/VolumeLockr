@@ -2,6 +2,7 @@ package com.klee.volumelockr.ui
 
 import android.content.Context
 import android.text.format.DateFormat
+import android.widget.Toast
 import com.klee.volumelockr.R
 import com.klee.volumelockr.schedule.VolumeSchedule
 import java.text.DateFormatSymbols
@@ -15,6 +16,18 @@ object ScheduleFormatter {
             set(Calendar.MINUTE, minuteOfDay % VolumeSchedule.MINUTES_PER_HOUR)
         }
         return DateFormat.getTimeFormat(context).format(calendar.time)
+    }
+
+    fun formatPeriod(context: Context, schedule: VolumeSchedule): String = context.getString(
+        R.string.schedule_period,
+        formatTime(context, schedule.startMinute),
+        formatTime(context, schedule.endMinute)
+    )
+
+    fun showConflict(context: Context, conflict: VolumeSchedule) {
+        val name = conflict.name.ifBlank { formatPeriod(context, conflict) }
+        val message = context.getString(R.string.schedule_overlap, name)
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
     }
 
     fun formatDay(day: Int): String = DateFormatSymbols.getInstance().shortWeekdays[day]

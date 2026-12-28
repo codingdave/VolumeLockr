@@ -58,4 +58,18 @@
     <string name="schedule_empty">Nessun orario. Tocca + per limitare il volume in determinati orari. Abbassarlo è sempre consentito.</string>
     <string name="schedule_protected">Gli orari sono protetti da password. Disattiva la protezione nelle opzioni per modificarli.</string>
     <string name="schedule_incomplete">Seleziona almeno un giorno e un volume</string>
+
+    <string name="schedule_overlap">Si sovrappone a “%1$s”. Cambia l’ora o i giorni.</string>
+    <string name="schedule_decrease">Riduci il massimo</string>
+    <string name="schedule_increase">Aumenta il massimo</string>
+    <string name="status_running">Servizio attivo da %1$s</string>
+    <string name="status_stopped">Il servizio non è attivo</string>
+    <string name="status_correction">Ultima correzione: %1$s</string>
+    <string name="status_refused">Il sistema ignora le modifiche del volume</string>
+    <string name="status_exit">Ultimo arresto: %1$s (%2$s)</string>
+    <string name="battery_allow">Consenti in background</string>
+    <string name="guard_enable">Attiva funzionamento continuo</string>
+    <string name="guard_label">Funzionamento continuo di VolumeLockr</string>
+    <string name="guard_description">Mantiene attivi i limiti di volume quando il telefono arresta le app in background. VolumeLockr non legge lo schermo né ciò che digiti.</string>
+    <string name="schedule_active">Attivo ora</string>
 </resources>

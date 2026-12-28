@@ -25,12 +25,37 @@
 
     </LinearLayout>
 
-    <com.google.android.material.slider.Slider
-        android:id="@+id/stream_slider"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:contentDescription="@string/schedule_limits"
-        android:stepSize="1"
-        app:tickVisible="false" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stream_decrease"
+            style="?attr/materialIconButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/schedule_decrease"
+            app:icon="@drawable/ic_remove" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/stream_slider"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="@string/schedule_limits"
+            android:stepSize="1"
+            app:tickVisible="false" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stream_increase"
+            style="?attr/materialIconButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/schedule_increase"
+            app:icon="@drawable/ic_add" />
+
+    </LinearLayout>
 
 </LinearLayout>

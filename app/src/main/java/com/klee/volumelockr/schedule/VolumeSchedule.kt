@@ -23,6 +23,8 @@ data class VolumeSchedule(
     companion object {
         const val MINUTES_PER_HOUR = 60
         const val DAYS_PER_WEEK = 7
+        private const val MINUTES_PER_DAY = 24 * MINUTES_PER_HOUR
+        private const val MINUTES_PER_WEEK = DAYS_PER_WEEK * MINUTES_PER_DAY
         const val DEFAULT_START_MINUTE = 19 * MINUTES_PER_HOUR
         const val DEFAULT_END_MINUTE = 7 * MINUTES_PER_HOUR
         val ALL_DAYS: Set<Int> = (Calendar.SUNDAY..Calendar.SATURDAY).toSet()
@@ -38,6 +40,21 @@ data class VolumeSchedule(
         startMinute < endMinute -> day in days && minuteOfDay in startMinute until endMinute
         minuteOfDay >= startMinute -> day in days
         else -> previousDay(day) in days && minuteOfDay < endMinute
+    }
+
+    /** Whether both schedules cover a common minute of the week, enabled or not. */
+    fun overlaps(other: VolumeSchedule): Boolean = weeklyStarts().any { start ->
+        other.weeklyStarts().any { otherStart ->
+            (otherStart - start).mod(MINUTES_PER_WEEK) < duration() ||
+                (start - otherStart).mod(MINUTES_PER_WEEK) < other.duration()
+        }
+    }
+
+    private fun weeklyStarts() = days.map { (it - 1) * MINUTES_PER_DAY + startMinute }
+
+    private fun duration(): Int {
+        val duration = (endMinute - startMinute).mod(MINUTES_PER_DAY)
+        return if (duration == 0) MINUTES_PER_DAY else duration
     }
 
     private fun previousDay(day: Int) = if (day == Calendar.SUNDAY) Calendar.SATURDAY else day - 1
