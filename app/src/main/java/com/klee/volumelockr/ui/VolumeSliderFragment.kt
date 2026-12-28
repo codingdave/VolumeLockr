@@ -17,7 +17,6 @@ import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
 import com.klee.volumelockr.R
 import com.klee.volumelockr.databinding.FragmentVolumeSliderBinding
-import com.klee.volumelockr.service.VolumeLockStore
 import com.klee.volumelockr.service.VolumeService
 import com.klee.volumelockr.sound.VolumePreviewPlayer
 
@@ -41,7 +40,7 @@ class VolumeSliderFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        restoreServiceIfLocked()
+        restoreServiceIfNeeded()
         mService?.let {
             handleServiceConnected()
         } ?: Intent(context, VolumeService::class.java).also { intent ->
@@ -49,9 +48,9 @@ class VolumeSliderFragment : Fragment() {
         }
     }
 
-    private fun restoreServiceIfLocked() {
+    private fun restoreServiceIfNeeded() {
         val context = context ?: return
-        if (VolumeLockStore(context).hasLocks()) {
+        if (VolumeService.isNeeded(context)) {
             VolumeService.start(context)
         }
     }
@@ -109,7 +108,9 @@ class VolumeSliderFragment : Fragment() {
         service.getVolumes().forEach { volume ->
             service.removeLock(volume.stream)
         }
-        service.stopLocking()
+        if (!service.hasWork()) {
+            service.stopLocking()
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             service.tryHideNotification()
         }

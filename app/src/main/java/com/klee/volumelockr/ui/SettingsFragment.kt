@@ -1,19 +1,16 @@
 package com.klee.volumelockr.ui
 
-import android.app.TimePickerDialog
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
-import android.text.format.DateFormat
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.Toast
-import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
@@ -24,11 +21,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import com.klee.volumelockr.BuildConfig
 import com.klee.volumelockr.R
-import com.klee.volumelockr.schedule.LockSchedule
 import com.klee.volumelockr.service.VolumeService
 import java.io.IOException
 import java.security.GeneralSecurityException
-import java.util.Calendar
 
 class SettingsFragment : PreferenceFragmentCompat() {
 
@@ -53,9 +48,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private lateinit var passwordChange: Preference
     private lateinit var shouldAllowLower: SwitchPreferenceCompat
     private lateinit var disableNotificationTap: SwitchPreferenceCompat
-    private lateinit var scheduleEnabled: SwitchPreferenceCompat
-    private lateinit var scheduleStart: Preference
-    private lateinit var scheduleEnd: Preference
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.root_preferences, rootKey)
@@ -82,12 +74,9 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
 
-        setupSchedulePreferences()
-
         passwordProtected.setOnPreferenceChangeListener { _, value ->
             if (value == true) {
                 passwordChange.isEnabled = false
-                setScheduleEditable(false)
                 true
             } else {
                 // Stay protected until checkPassword() has accepted the password
@@ -99,55 +88,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
         setupLinkPreferences()
         setupVersionPreference()
-    }
-
-    private fun setupSchedulePreferences() {
-        scheduleEnabled = findPreference(LockSchedule.ENABLED_PREFERENCE)!!
-        scheduleStart = findPreference(LockSchedule.START_PREFERENCE)!!
-        scheduleEnd = findPreference(LockSchedule.END_PREFERENCE)!!
-
-        scheduleEnabled.setOnPreferenceChangeListener { preference, _ ->
-            VolumeService.start(preference.context)
-            true
-        }
-        setupTimePreference(scheduleStart, LockSchedule.DEFAULT_START_MINUTE)
-        setupTimePreference(scheduleEnd, LockSchedule.DEFAULT_END_MINUTE)
-        setScheduleEditable(!passwordProtected.isChecked)
-    }
-
-    private fun setupTimePreference(preference: Preference, defaultMinute: Int) {
-        val preferences = preferenceManager.sharedPreferences ?: return
-        preference.summary = formatTime(preferences.getInt(preference.key, defaultMinute))
-        preference.setOnPreferenceClickListener {
-            val current = preferences.getInt(preference.key, defaultMinute)
-            TimePickerDialog(
-                requireContext(),
-                { _, hour, minute ->
-                    val selected = hour * LockSchedule.MINUTES_PER_HOUR + minute
-                    preferences.edit { putInt(preference.key, selected) }
-                    preference.summary = formatTime(selected)
-                    VolumeService.start(preference.context)
-                },
-                current / LockSchedule.MINUTES_PER_HOUR,
-                current % LockSchedule.MINUTES_PER_HOUR,
-                DateFormat.is24HourFormat(requireContext())
-            ).show()
-            true
-        }
-    }
-
-    private fun formatTime(minuteOfDay: Int): String {
-        val calendar = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, minuteOfDay / LockSchedule.MINUTES_PER_HOUR)
-            set(Calendar.MINUTE, minuteOfDay % LockSchedule.MINUTES_PER_HOUR)
-        }
-        return DateFormat.getTimeFormat(requireContext()).format(calendar.time)
-    }
-
-    private fun setScheduleEditable(isEditable: Boolean) {
-        scheduleEnabled.isEnabled = isEditable
-        scheduleStart.isEnabled = isEditable
-        scheduleEnd.isEnabled = isEditable
     }
 
     private fun setupLinkPreferences() {
@@ -304,7 +244,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
         val isCorrect = storedPassword == challenger
         passwordProtected.isChecked = !isCorrect
         passwordChange.isEnabled = isCorrect
-        setScheduleEditable(isCorrect)
     }
 
     private fun isPasswordSet(): Boolean {

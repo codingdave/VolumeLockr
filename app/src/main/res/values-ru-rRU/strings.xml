@@ -42,9 +42,19 @@
 
     <string name="aboutLibraries_description_text">VolumeLockr</string>
 
-    <string name="schedule_header">Расписание</string>
-    <string name="schedule_enabled">Блокировать только в определённое время</string>
-    <string name="schedule_enabled_summary">Вне этого периода громкость можно свободно менять</string>
-    <string name="schedule_start">Начало</string>
-    <string name="schedule_end">Конец</string>
+    <string name="schedules">Расписания</string>
+    <string name="schedule_add">Добавить расписание</string>
+    <string name="schedule_edit">Изменить расписание</string>
+    <string name="schedule_delete">Удалить</string>
+    <string name="schedule_name">Название (необязательно)</string>
+    <string name="schedule_start">Начало: %1$s</string>
+    <string name="schedule_end">Конец: %1$s</string>
+    <string name="schedule_enabled">Расписание включено</string>
+    <string name="schedule_every_day">Каждый день</string>
+    <string name="schedule_limits">Максимальная громкость</string>
+    <string name="schedule_max">макс. %1$d / %2$d</string>
+    <string name="schedule_limit">%1$s: макс. %2$d / %3$d</string>
+    <string name="schedule_empty">Расписаний пока нет. Нажмите +, чтобы ограничить громкость в определённое время. Уменьшать её можно всегда.</string>
+    <string name="schedule_protected">Расписания защищены паролем. Отключите защиту в настройках, чтобы изменить их.</string>
+    <string name="schedule_incomplete">Выберите хотя бы один день и одну громкость</string>
 </resources>

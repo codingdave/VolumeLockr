@@ -31,5 +31,5 @@ jobs:
         cp app/build/outputs/apk/debug/*.apk VolumeLockr-Zeitplan.apk
         gh release create "zeitplan-${{ github.run_number }}" VolumeLockr-Zeitplan.apk \
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-          --title "VolumeLockr mit Zeitplan (Build ${{ github.run_number }})" \
-          --notes "Unofficial debug build of the VolumeLockr fork with a daily lock schedule."
+          --title "VolumeLockr $(sed -n 's/.*versionName "\(.*\)"/\1/p' app/build.gradle) mit Zeitplänen (Build ${{ github.run_number }})" \
+          --notes "Unofficial debug build of the VolumeLockr fork with volume limit schedules."

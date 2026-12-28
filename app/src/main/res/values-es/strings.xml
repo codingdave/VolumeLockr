@@ -43,9 +43,19 @@
 
     <string name="aboutLibraries_description_text">VolumeLockr</string>
 
-    <string name="schedule_header">Horario</string>
-    <string name="schedule_enabled">Bloquear solo a ciertas horas</string>
-    <string name="schedule_enabled_summary">Fuera de este periodo, los volúmenes se pueden cambiar libremente</string>
-    <string name="schedule_start">Inicio</string>
-    <string name="schedule_end">Fin</string>
+    <string name="schedules">Horarios</string>
+    <string name="schedule_add">Añadir horario</string>
+    <string name="schedule_edit">Editar horario</string>
+    <string name="schedule_delete">Eliminar</string>
+    <string name="schedule_name">Nombre (opcional)</string>
+    <string name="schedule_start">Inicio: %1$s</string>
+    <string name="schedule_end">Fin: %1$s</string>
+    <string name="schedule_enabled">Horario activado</string>
+    <string name="schedule_every_day">Todos los días</string>
+    <string name="schedule_limits">Volumen máximo</string>
+    <string name="schedule_max">max. %1$d / %2$d</string>
+    <string name="schedule_limit">%1$s: máx. %2$d / %3$d</string>
+    <string name="schedule_empty">Aún no hay horarios. Toca + para limitar el volumen a ciertas horas. Siempre se puede bajar.</string>
+    <string name="schedule_protected">Los horarios están protegidos con contraseña. Desactiva la protección en las opciones para cambiarlos.</string>
+    <string name="schedule_incomplete">Selecciona al menos un día y un volumen</string>
 </resources>

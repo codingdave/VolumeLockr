@@ -43,9 +43,19 @@
     <string name="no_browser_error">Aucune application ne peut ouvrir ce lien</string>
     <string name="version">Version</string>
 
-    <string name="schedule_header">Programmation</string>
-    <string name="schedule_enabled">Verrouiller seulement à certaines heures</string>
-    <string name="schedule_enabled_summary">En dehors de cette période, les volumes sont librement modifiables</string>
-    <string name="schedule_start">Début</string>
-    <string name="schedule_end">Fin</string>
+    <string name="schedules">Programmations</string>
+    <string name="schedule_add">Ajouter une programmation</string>
+    <string name="schedule_edit">Modifier la programmation</string>
+    <string name="schedule_delete">Supprimer</string>
+    <string name="schedule_name">Nom (facultatif)</string>
+    <string name="schedule_start">Début : %1$s</string>
+    <string name="schedule_end">Fin : %1$s</string>
+    <string name="schedule_enabled">Programmation activée</string>
+    <string name="schedule_every_day">Tous les jours</string>
+    <string name="schedule_limits">Volume maximal</string>
+    <string name="schedule_max">max. %1$d / %2$d</string>
+    <string name="schedule_limit">%1$s : max. %2$d / %3$d</string>
+    <string name="schedule_empty">Aucune programmation. Touchez + pour limiter le volume à certaines heures. Le baisser reste toujours possible.</string>
+    <string name="schedule_protected">Les programmations sont protégées par mot de passe. Désactivez la protection dans les options pour les modifier.</string>
+    <string name="schedule_incomplete">Sélectionnez au moins un jour et un volume</string>
 </resources>

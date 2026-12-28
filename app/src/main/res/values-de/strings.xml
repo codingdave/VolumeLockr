@@ -43,9 +43,19 @@
 
     <string name="aboutLibraries_description_text">VolumeLockr</string>
 
-    <string name="schedule_header">Zeitplan</string>
-    <string name="schedule_enabled">Nur zu bestimmten Zeiten sperren</string>
-    <string name="schedule_enabled_summary">Außerhalb dieses Zeitraums ist die Lautstärke frei einstellbar</string>
-    <string name="schedule_start">Beginn</string>
-    <string name="schedule_end">Ende</string>
+    <string name="schedules">Zeitpläne</string>
+    <string name="schedule_add">Zeitplan hinzufügen</string>
+    <string name="schedule_edit">Zeitplan bearbeiten</string>
+    <string name="schedule_delete">Löschen</string>
+    <string name="schedule_name">Name (optional)</string>
+    <string name="schedule_start">Beginn: %1$s</string>
+    <string name="schedule_end">Ende: %1$s</string>
+    <string name="schedule_enabled">Zeitplan aktiv</string>
+    <string name="schedule_every_day">Jeden Tag</string>
+    <string name="schedule_limits">Maximale Lautstärke</string>
+    <string name="schedule_max">max. %1$d / %2$d</string>
+    <string name="schedule_limit">%1$s: max. %2$d / %3$d</string>
+    <string name="schedule_empty">Noch keine Zeitpläne. Tippe auf +, um die Lautstärke zu bestimmten Zeiten zu begrenzen. Leiser stellen ist immer erlaubt.</string>
+    <string name="schedule_protected">Die Zeitpläne sind passwortgeschützt. Schalte den Schutz in den Optionen aus, um sie zu ändern.</string>
+    <string name="schedule_incomplete">Wähle mindestens einen Tag und eine Lautstärke aus</string>
 </resources>

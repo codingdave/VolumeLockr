@@ -22,7 +22,10 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.WorkerThread
 import androidx.preference.PreferenceManager
 import com.klee.volumelockr.R
-import com.klee.volumelockr.schedule.LockSchedule
+import com.klee.volumelockr.schedule.ScheduleStore
+import com.klee.volumelockr.schedule.VolumePolicy
+import com.klee.volumelockr.schedule.VolumeSchedule
+import com.klee.volumelockr.schedule.activeLimits
 import com.klee.volumelockr.ui.MainActivity
 import com.klee.volumelockr.ui.SettingsFragment.Companion.ALLOW_LOWER_PREFERENCE
 import com.klee.volumelockr.ui.SettingsFragment.Companion.DISABLE_NOTIFICATION_TAP_PREFERENCE
@@ -54,6 +57,10 @@ class VolumeService : Service() {
 
         const val PERIOD_IN_MS = 25L
 
+        /** Whether something saved needs the service: a lock or an enabled schedule. */
+        fun isNeeded(context: Context): Boolean =
+            VolumeLockStore(context).hasLocks() || ScheduleStore(context).hasEnabledSchedules()
+
         fun start(context: Context) {
             val service = Intent(context, VolumeService::class.java)
             try {
@@ -71,6 +78,7 @@ class VolumeService : Service() {
     private lateinit var mAudioManager: AudioManager
     private lateinit var mVolumeProvider: VolumeProvider
     private lateinit var mLockStore: VolumeLockStore
+    private lateinit var mScheduleStore: ScheduleStore
     private var mVolumeListenerHandler: Handler? = null
     private var mVolumeListener: (() -> Unit)? = null
     private var mModeListener: (() -> Unit)? = null
@@ -79,13 +87,12 @@ class VolumeService : Service() {
     private var mMode: Int = 2
     private var mLockingThread: HandlerThread? = null
     private var mLockingHandler: Handler? = null
-    private var mIsForegroundStartPending = false
 
     @Volatile
     private var mAllowLower = false
 
     @Volatile
-    private var mSchedule = LockSchedule()
+    private var mSchedules: List<VolumeSchedule> = emptyList()
     private var mAllowLowerListener: (() -> Unit)? = null
 
     override fun onCreate() {
@@ -95,6 +102,7 @@ class VolumeService : Service() {
         mVolumeProvider = VolumeProvider(this)
         mLockStore = VolumeLockStore(this)
         mVolumeLock = mLockStore.load()
+        mScheduleStore = ScheduleStore(this)
         loadSettings()
 
         registerObservers()
@@ -103,7 +111,7 @@ class VolumeService : Service() {
             tryShowNotification()
         }
 
-        if (mVolumeLock.isEmpty()) {
+        if (!hasWork()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 stopForeground(Service.STOP_FOREGROUND_REMOVE)
             }
@@ -116,25 +124,34 @@ class VolumeService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         loadSettings()
-
         mMode = Settings.Global.getInt(contentResolver, MODE_RINGER_SETTING)
 
-        if (shouldRefreshNotification() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        // startForegroundService() requires a notification, even if there is nothing left to do
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             tryShowNotification()
         }
 
-        return START_STICKY
+        if (hasWork()) {
+            startLocking()
+            return START_STICKY
+        }
+
+        stopLocking()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(Service.STOP_FOREGROUND_REMOVE)
+        }
+        stopSelf()
+        return START_NOT_STICKY
     }
 
     private fun loadSettings() {
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
         mAllowLower = sharedPreferences.getBoolean(ALLOW_LOWER_PREFERENCE, false)
-        mSchedule = LockSchedule.load(sharedPreferences)
+        mSchedules = mScheduleStore.load().filter { it.isEnabled }
     }
 
-    private fun shouldRefreshNotification(): Boolean {
-        return mIsForegroundStartPending || mVolumeLock.isNotEmpty()
-    }
+    @Synchronized
+    fun hasWork(): Boolean = mVolumeLock.isNotEmpty() || mSchedules.isNotEmpty()
 
     fun getVolumes(): List<Volume> = mVolumeProvider.getVolumes()
 
@@ -222,16 +239,15 @@ class VolumeService : Service() {
     @WorkerThread
     @Synchronized
     private fun checkVolumes() {
-        if (!mSchedule.isActive()) {
-            return
-        }
+        val limits = mSchedules.activeLimits()
 
-        for ((stream, volume) in mVolumeLock) {
+        for (stream in mVolumeLock.keys + limits.keys) {
             if (isRingerAffectedStream(stream) && mMode != AudioManager.RINGER_MODE_NORMAL) {
                 continue
             }
             val current = mAudioManager.getStreamVolume(stream)
-            if ((current > volume) || (!mAllowLower && current != volume)) {
+            val volume = VolumePolicy.targetVolume(current, mVolumeLock[stream], limits[stream], mAllowLower)
+            if (current != volume) {
                 try {
                     mAudioManager.setStreamVolume(stream, volume, 0)
                     invokeVolumeListenerCallback()
@@ -314,14 +330,12 @@ class VolumeService : Service() {
 
         try {
             startForeground(NOTIFICATION_ID, buildNotification())
-            mIsForegroundStartPending = false
         } catch (error: IllegalStateException) {
             if (!isForegroundStartRestriction(error)) {
                 throw error
             }
 
             Log.w(TAG, "Foreground start refused, retrying when the app comes back", error)
-            mIsForegroundStartPending = true
         }
     }
 
@@ -352,7 +366,7 @@ class VolumeService : Service() {
     @RequiresApi(Build.VERSION_CODES.N)
     @Synchronized
     fun tryHideNotification() {
-        if (mVolumeLock.isNotEmpty()) {
+        if (hasWork()) {
             return
         }
 

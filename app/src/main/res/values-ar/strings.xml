@@ -43,9 +43,19 @@
     
     <string name="aboutLibraries_description_text">VolumeLockr</string>
 
-    <string name="schedule_header">الجدول الزمني</string>
-    <string name="schedule_enabled">القفل في أوقات محددة فقط</string>
-    <string name="schedule_enabled_summary">خارج هذه الفترة يمكن تغيير مستوى الصوت بحرية</string>
-    <string name="schedule_start">البداية</string>
-    <string name="schedule_end">النهاية</string>
+    <string name="schedules">الجداول الزمنية</string>
+    <string name="schedule_add">إضافة جدول</string>
+    <string name="schedule_edit">تعديل الجدول</string>
+    <string name="schedule_delete">حذف</string>
+    <string name="schedule_name">الاسم (اختياري)</string>
+    <string name="schedule_start">البداية: %1$s</string>
+    <string name="schedule_end">النهاية: %1$s</string>
+    <string name="schedule_enabled">الجدول مفعّل</string>
+    <string name="schedule_every_day">كل يوم</string>
+    <string name="schedule_limits">الحد الأقصى لمستوى الصوت</string>
+    <string name="schedule_max">الأقصى %1$d / %2$d</string>
+    <string name="schedule_limit">%1$s: الأقصى %2$d / %3$d</string>
+    <string name="schedule_empty">لا توجد جداول بعد. اضغط على + لتحديد مستوى الصوت في أوقات معينة. خفض الصوت مسموح دائمًا.</string>
+    <string name="schedule_protected">الجداول محمية بكلمة مرور. عطّل الحماية في الخيارات لتغييرها.</string>
+    <string name="schedule_incomplete">اختر يومًا واحدًا ومستوى صوت واحدًا على الأقل</string>
 </resources>

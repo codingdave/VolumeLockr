@@ -58,7 +58,7 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.fragment_container_view) as NavHostFragment
         navController = navHostFragment.navController
         val appBarConfiguration = AppBarConfiguration(
-            setOf(R.id.volumeSliderFragment, R.id.settingsFragment)
+            setOf(R.id.volumeSliderFragment, R.id.scheduleFragment, R.id.settingsFragment)
         )
         binding.toolbar.setupWithNavController(navController, appBarConfiguration)
 

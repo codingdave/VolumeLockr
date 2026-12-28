@@ -3,7 +3,6 @@ package com.klee.volumelockr
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.klee.volumelockr.service.VolumeLockStore
 import com.klee.volumelockr.service.VolumeService
 
 class BootReceiver : BroadcastReceiver() {
@@ -13,7 +12,7 @@ class BootReceiver : BroadcastReceiver() {
             return
         }
 
-        if (VolumeLockStore(context).hasLocks()) {
+        if (VolumeService.isNeeded(context)) {
             VolumeService.start(context)
         }
     }

@@ -174,11 +174,11 @@ class VolumeAdapter(
     }
 
     private fun adjustService() {
-        mService?.getLocks()?.let {
-            if (it.isNotEmpty()) {
-                mService?.startLocking()
+        mService?.let {
+            if (it.hasWork()) {
+                it.startLocking()
             } else {
-                mService?.stopLocking()
+                it.stopLocking()
             }
         }
     }
